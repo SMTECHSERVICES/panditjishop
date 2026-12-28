@@ -55,8 +55,19 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-3.5 text-center text-xs text-[#FFF3DB]/60">
-        © {new Date().getFullYear()} Pandit Ji Mart — सर्वाधिकार सुरक्षित
+      <div className="border-t border-white/10 py-3.5 px-4 text-center text-xs text-[#FFF3DB]/65 space-y-1">
+        <p>© {new Date().getFullYear()} Pandit Ji Mart — सर्वाधिकार सुरक्षित</p>
+        <p>
+          Powered by{' '}
+          <a
+            href="https://smglobaltechsolutions.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#F6D57A] hover:underline"
+          >
+            SM GLOBAL TECH SOLUTIONS
+          </a>
+        </p>
       </div>
     </footer>
   );
