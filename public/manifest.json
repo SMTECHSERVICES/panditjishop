@@ -1,0 +1,25 @@
+{
+  "name": "Pandit Ji Mart — दिव्यता और शुद्धता एक साथ",
+  "short_name": "Pandit Ji Mart",
+  "description": "सभी प्रकार की शुद्ध पूजा सामग्री, थाली, पंडित बुकिंग, पूजन विधि और तीर्थ दर्शन अब एक ही ऐप में।",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EC",
+  "theme_color": "#7C1D1D",
+  "orientation": "portrait-primary",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "/pandit-ji-mart-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pandit-ji-mart-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

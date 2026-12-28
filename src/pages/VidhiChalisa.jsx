@@ -1,73 +1,48 @@
-import React from "react";
+import { useStore } from '../context/StoreContext';
 
-const pujas = [
-  {
-    name: "श्री सत्यनारायण व्रत कथा पूजन विधि आचार्य दिनेश गर्ग",
-    vidhi: "1.एक चौकी पर वस्त्र बिछाकर उस पर कलश रखें।श्री हरि विष्णु का चित्र रखें।\n2. कमलगट्टा चढ़ाएं\n3. श्रीसूक्त का पाठ करें",
-    chalisa: {
-      text: "ॐ विष्णवे नमः...",
-      audio: "/audio/satyanaran.mp3", // Place in public/audio/
-    },
-    pdf: "/assets/satyanaran.pdf", // Place in public/pdfs/
-  },
-  {
-    name: "श्री लक्ष्मी पूजन",
-    vidhi: "शुद्धि, आचमन, कलश स्थापना, दीप पूजन, श्रीसूक्त पाठ आदि करें।",
-    chalisa: {
-      text: "ॐ श्री लक्ष्मी चालीसा...",
-      audio: "/audio/lakshmi_chalisa.mp3", // Place in public/audio/
-    },
-    pdf: "/pdfs/lakshmi_vidhi.pdf", // Place in public/pdfs/
-  },
-  {
-    name: "हनुमान पूजन",
-    vidhi: "शुद्धिकरण, पंचामृत स्नान, सिंदूर अर्पण, सुंदरकांड पाठ करें।",
-    chalisa: {
-      text: "ॐ हनुमान चालीसा...",
-      audio: "/audio/hanuman_chalisa.mp3",
-    },
-    pdf: "/pdfs/hanuman_vidhi.pdf",
-  },
-];
+export default function VidhiChalisa() {
+  const { vidhis } = useStore();
 
-const VidhiChalisa = () => {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-center text-pink-700 mb-8">
-        पूजन विधि और चालीसा
+    <div className="max-w-5xl mx-auto px-3 sm:px-6 py-6 min-h-[70vh]">
+      <h1 className="text-2xl font-extrabold text-center text-[#1E2952] mb-6">
+        📖 पूजन विधि और चालीसा
       </h1>
 
-      {pujas.map((pooja, index) => (
-        <div key={index} className="bg-white rounded-xl shadow p-6 mb-6">
-          <h2 className="text-xl font-semibold text-pink-700 mb-2">
-            {pooja.name}
-          </h2>
-          <p className="text-gray-700 mb-2">📜 <strong>विधि:</strong> {pooja.vidhi}</p>
+      <div className="space-y-4">
+        {vidhis.map((pooja) => (
+          <div key={pooja.id} className="app-card rounded-2xl p-5">
+            <h2 className="text-lg font-extrabold text-[#7C1D1D] mb-2">{pooja.name}</h2>
+            <p className="text-xs sm:text-sm text-gray-700 whitespace-pre-line mb-3">
+              📜 <strong>विधि:</strong> {pooja.vidhi}
+            </p>
 
-          {/* PDF Download */}
-          <a
-            href={pooja.pdf}
-            download
-            className="inline-block mb-3 text-sm text-blue-600 hover:underline"
-          >
-            ⬇️ विधि PDF डाउनलोड करें
-          </a>
+            {pooja.pdf && (
+              <a
+                href={pooja.pdf}
+                download
+                className="inline-block mb-3 px-3 py-1.5 rounded-lg bg-[#FFF3DB] text-xs font-bold text-[#1E2952] hover:bg-[#D49B27]"
+              >
+                ⬇️ विधि PDF डाउनलोड करें
+              </a>
+            )}
 
-          {/* Chalisa Text */}
-          <div className="bg-gray-100 p-4 rounded mb-2">
-            <h3 className="text-md font-medium text-gray-800 mb-1">🕉 चालीसा:</h3>
-            <p className="text-gray-700 text-sm">{pooja.chalisa.text}</p>
+            {pooja.chalisaText && (
+              <div className="bg-[#FFF8EC] border border-[#D49B27]/25 p-3.5 rounded-xl mb-3">
+                <h3 className="text-xs font-bold text-[#1E2952] mb-1">🕉 चालीसा / पाठ:</h3>
+                <p className="text-xs sm:text-sm text-gray-700 whitespace-pre-line">{pooja.chalisaText}</p>
+              </div>
+            )}
+
+            {pooja.audio && (
+              <audio controls className="mt-1 w-full">
+                <source src={pooja.audio} type="audio/mp3" />
+                आपका ब्राउज़र ऑडियो प्लेयर सपोर्ट नहीं करता।
+              </audio>
+            )}
           </div>
-
-          {/* Audio Player */}
-          <audio controls className="mt-2 w-full">
-            <source src={pooja.chalisa.audio} type="audio/mp3" />
-            आपका ब्राउज़र ऑडियो प्लेयर सपोर्ट नहीं करता।
-          </audio>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
-};
-
-export default VidhiChalisa;
+}

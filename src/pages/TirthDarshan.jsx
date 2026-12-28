@@ -1,39 +1,43 @@
-import tirthData from '../data/tirths.json'
+import { useStore } from '../context/StoreContext';
 
 export default function TirthDarshan() {
-  return (
-    <div className="max-w-6xl mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-6">🛕 भारत के प्रमुख तीर्थ स्थल</h1>
+  const { tirths } = useStore();
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {tirthData.map((place) => (
-          <div key={place.id} className="bg-white p-4 rounded shadow">
+  return (
+    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-6 min-h-[70vh]">
+      <h1 className="text-2xl font-extrabold text-[#1E2952] mb-5">🛕 भारत के प्रमुख तीर्थ स्थल</h1>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {tirths.map((place) => (
+          <div key={place.id} className="app-card tile-3d rounded-2xl overflow-hidden flex flex-col">
             <img
               src={place.image}
               alt={place.name}
-              className="w-full h-40 object-cover rounded mb-3"
+              loading="lazy"
+              onError={(e) => {
+                e.currentTarget.src = '/pandit-ji-mart-logo.png';
+              }}
+              className="w-full h-44 object-cover"
             />
-            <h2 className="text-lg font-semibold">{place.name}</h2>
-            <p className="text-sm text-gray-600 mb-1">
-              📍 {place.location}
-            </p>
-            <p className="text-sm text-gray-700 mb-2">
-              🏨 रहने की सुविधा: {place.stay}
-            </p>
-            <p className="text-sm text-gray-700 mb-2">
-              📞 संपर्क: {place.contact}
-            </p>
-            <a
-              href={place.mapLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 underline"
-            >
-              🗺️ रास्ता देखें (Google Maps)
-            </a>
+            <div className="p-4 flex flex-col flex-1 gap-1">
+              <h2 className="text-base font-extrabold text-[#1E2952]">{place.name}</h2>
+              <p className="text-xs text-gray-600">📍 {place.location}</p>
+              <p className="text-xs text-gray-700">🏨 रहने की सुविधा: {place.stay}</p>
+              <p className="text-xs text-gray-700">📞 संपर्क: {place.contact}</p>
+              {place.mapLink && (
+                <a
+                  href={place.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-auto pt-2 text-xs font-bold text-[#7C1D1D] hover:underline"
+                >
+                  🗺️ रास्ता देखें (Google Maps) →
+                </a>
+              )}
+            </div>
           </div>
         ))}
       </div>
     </div>
-  )
+  );
 }
